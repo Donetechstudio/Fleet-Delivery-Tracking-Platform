@@ -1,0 +1,200 @@
+<!doctype html>
+<html lang="id">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>FleetFlow Logistics</title>
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <div class="shell">
+      <aside class="sidebar">
+        <div class="brand">
+          <div class="brand-mark">FF</div>
+          <div>
+            <strong>FleetFlow</strong>
+            <span>Delivery Tracking Platform</span>
+          </div>
+        </div>
+
+        <nav class="nav">
+          <button class="active" data-view="command"><span>01</span>Command Center</button>
+          <button data-view="shipments"><span>02</span>Shipments</button>
+          <button data-view="drivers"><span>03</span>Drivers</button>
+          <button data-view="routes"><span>04</span>Routes</button>
+          <button data-view="pod"><span>05</span>Proof of Delivery</button>
+          <button data-view="costs"><span>06</span>Cost Analytics</button>
+        </nav>
+
+        <div class="fleet-health">
+          <div class="radar"></div>
+          <strong>Fleet Health 97%</strong>
+          <p>42 vehicles online, 3 delayed, 1 route incident.</p>
+        </div>
+      </aside>
+
+      <main class="main">
+        <header class="topbar">
+          <div>
+            <p class="eyebrow">Realtime Logistics SaaS</p>
+            <h1>Fleet & Delivery Tracking Platform</h1>
+            <p class="subtitle">Monitor armada, driver, pengiriman, rute, proof of delivery, dan biaya operasional dari satu dashboard modern.</p>
+          </div>
+          <div class="actions">
+            <button class="ghost">Dispatch</button>
+            <button class="primary">Create Shipment</button>
+          </div>
+        </header>
+
+        <section class="view active" id="command">
+          <div class="metric-grid">
+            <article><span>Active Vehicles</span><strong id="vehicleCount">42</strong><small>+6 dari kemarin</small></article>
+            <article><span>On-Time Delivery</span><strong id="otd">93%</strong><small>SLA nasional</small></article>
+            <article><span>Delivered Today</span><strong>1.284</strong><small>18 hub aktif</small></article>
+            <article><span>Operational Cost</span><strong>Rp 38,7 jt</strong><small>-7,4% minggu ini</small></article>
+          </div>
+
+          <div class="command-grid">
+            <article class="panel map-panel">
+              <div class="panel-heading">
+                <div>
+                  <h2>Live Fleet Map</h2>
+                  <p>Simulasi posisi kendaraan, hub, dan rute pengiriman.</p>
+                </div>
+                <span class="live-pill">Live GPS</span>
+              </div>
+              <div class="map">
+                <div class="route route-a"></div>
+                <div class="route route-b"></div>
+                <div class="hub hub-a">HUB</div>
+                <div class="hub hub-b">HUB</div>
+                <div class="vehicle v1">TRK-08</div>
+                <div class="vehicle v2">VAN-21</div>
+                <div class="vehicle v3">BIK-14</div>
+                <div class="pin p1"></div>
+                <div class="pin p2"></div>
+                <div class="pin p3"></div>
+              </div>
+            </article>
+
+            <article class="panel">
+              <div class="panel-heading">
+                <h2>Incident Feed</h2>
+                <span class="muted-pill">NOC</span>
+              </div>
+              <div class="incident-list" id="incidentList"></div>
+            </article>
+          </div>
+
+          <div class="lower-grid">
+            <article class="panel">
+              <div class="panel-heading">
+                <h2>Shipment Pipeline</h2>
+                <span class="muted-pill">Today</span>
+              </div>
+              <div class="pipeline">
+                <div><strong>312</strong><span>Pickup</span></div>
+                <div><strong>486</strong><span>In Transit</span></div>
+                <div><strong>1.284</strong><span>Delivered</span></div>
+                <div><strong>27</strong><span>Exception</span></div>
+              </div>
+            </article>
+
+            <article class="panel">
+              <div class="panel-heading">
+                <h2>Driver Leaderboard</h2>
+                <span class="muted-pill">Score</span>
+              </div>
+              <div class="driver-list">
+                <div><b>Raka Pratama</b><span>98.4</span></div>
+                <div><b>Dina Saputra</b><span>96.1</span></div>
+                <div><b>Fajar Nugroho</b><span>94.8</span></div>
+                <div><b>Maya Lestari</b><span>93.9</span></div>
+              </div>
+            </article>
+          </div>
+        </section>
+
+        <section class="view" id="shipments">
+          <div class="section-title">
+            <h2>Shipment Board</h2>
+            <p>Tracking AWB, customer, destination, SLA, driver, dan payment status.</p>
+          </div>
+          <div class="table-card">
+            <table>
+              <thead>
+                <tr><th>AWB</th><th>Customer</th><th>Destination</th><th>Driver</th><th>Status</th><th>SLA</th></tr>
+              </thead>
+              <tbody>
+                <tr><td>FF-240581</td><td>MetroMart</td><td>Jakarta Selatan</td><td>Raka</td><td><span class="tag green">Delivered</span></td><td>On Time</td></tr>
+                <tr><td>FF-240582</td><td>FreshBox</td><td>Bekasi</td><td>Dina</td><td><span class="tag blue">In Transit</span></td><td>42m left</td></tr>
+                <tr><td>FF-240583</td><td>MedikaHub</td><td>Tangerang</td><td>Fajar</td><td><span class="tag amber">Delayed</span></td><td>Risk</td></tr>
+                <tr><td>FF-240584</td><td>RetailOne</td><td>Depok</td><td>Maya</td><td><span class="tag blue">Pickup</span></td><td>2h left</td></tr>
+              </tbody>
+            </table>
+          </div>
+        </section>
+
+        <section class="view" id="drivers">
+          <div class="section-title">
+            <h2>Driver Operations</h2>
+            <p>Shift, lokasi terakhir, performa berkendara, dan delivery score.</p>
+          </div>
+          <div class="cards-three">
+            <article class="panel person-card"><div class="avatar">RP</div><h3>Raka Pratama</h3><p>Truck TRK-08 - 41 drops</p><strong>98.4 score</strong></article>
+            <article class="panel person-card"><div class="avatar">DS</div><h3>Dina Saputra</h3><p>Van VAN-21 - 37 drops</p><strong>96.1 score</strong></article>
+            <article class="panel person-card"><div class="avatar">FN</div><h3>Fajar Nugroho</h3><p>Bike BIK-14 - 29 drops</p><strong>94.8 score</strong></article>
+          </div>
+        </section>
+
+        <section class="view" id="routes">
+          <div class="section-title">
+            <h2>Route Optimization</h2>
+            <p>Optimasi multi-stop berdasarkan SLA, kapasitas kendaraan, jarak, dan traffic.</p>
+          </div>
+          <div class="route-board">
+            <div><b>Route A</b><span>18 stops - 42 km - ETA 3j 20m</span><em>Optimized</em></div>
+            <div><b>Route B</b><span>24 stops - 57 km - ETA 4j 10m</span><em>Traffic Risk</em></div>
+            <div><b>Route C</b><span>11 stops - 21 km - ETA 1j 45m</span><em>Ready</em></div>
+          </div>
+        </section>
+
+        <section class="view" id="pod">
+          <div class="section-title">
+            <h2>Proof of Delivery</h2>
+            <p>Foto penerimaan, tanda tangan digital, geotag, timestamp, dan audit trail.</p>
+          </div>
+          <div class="pod-grid">
+            <article class="phone">
+              <div class="phone-notch"></div>
+              <h3>FF-240581</h3>
+              <div class="photo-proof"></div>
+              <div class="phone-row"><span>Recipient</span><b>Andi Wijaya</b></div>
+              <div class="phone-row"><span>GPS</span><b>Verified</b></div>
+              <div class="phone-row"><span>Signature</span><b>Captured</b></div>
+            </article>
+            <article class="panel">
+              <h3>Delivery Audit</h3>
+              <p>Semua bukti pengiriman tersimpan dengan lokasi, waktu, driver, kendaraan, dan catatan customer untuk mengurangi dispute.</p>
+            </article>
+          </div>
+        </section>
+
+        <section class="view" id="costs">
+          <div class="section-title">
+            <h2>Cost Analytics</h2>
+            <p>Fuel, maintenance, driver overtime, route cost, dan cost per delivery.</p>
+          </div>
+          <div class="cost-grid">
+            <article class="panel cost-card"><span>Fuel Cost</span><strong>Rp 12,8 jt</strong><div class="progress"><i style="width:68%"></i></div></article>
+            <article class="panel cost-card"><span>Maintenance</span><strong>Rp 4,1 jt</strong><div class="progress"><i style="width:34%"></i></div></article>
+            <article class="panel cost-card"><span>Cost / Delivery</span><strong>Rp 7.420</strong><div class="progress"><i style="width:54%"></i></div></article>
+          </div>
+        </section>
+      </main>
+    </div>
+
+    <div class="toast" id="toast">Fleet data synced</div>
+    <script src="app.js"></script>
+  </body>
+</html>
